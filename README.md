@@ -32,6 +32,9 @@ make synth
 ```
 CI runs deterministic tests at wait counts 0, 2 and 4 with three seeds per configuration and uploads the final VCD waveform. View it with GTKWave. See [verification plan](docs/VERIFICATION.md) and [interview guide](docs/INTERVIEW.md).
 
+## Executed results
+All nine configurations passed (2,889 transactions). Yosys generic synthesis produced 522 cells and reported zero structural problems. See [actual test evidence](docs/RESULTS.md) and [CI waveform artifact](https://github.com/hrushikeshgalagali/apb-design-verification/actions/runs/51909245413).
+
 ## Scope
 Single 32-bit, 8-bit-address peripheral; no bus bridge, PPROT, APB5 optional signals, multi-slave routing or physical validation. Immediate testbench assertions are not formal proof. UVM, functional covergroups and target FPGA implementation remain future milestones.
 
