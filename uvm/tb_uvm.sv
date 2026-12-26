@@ -13,7 +13,7 @@ module tb_uvm;
   end
   initial begin
     uvm_config_db#(virtual apb_if)::set(null,"uvm_test_top.*","vif",bus);
-    run_test("apb_test");
+    // Let the initial interface and DUT signals settle before UVM starts.\n    #1;\n    run_test("apb_test");
   end
   initial #100000 $fatal(1,"UVM test timeout");
 endmodule
