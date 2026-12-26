@@ -1,0 +1,36 @@
+name: Advanced verification
+on:
+  push:
+    paths: ['formal/**', 'uvm/**', 'rtl/**', 'Makefile', '.github/workflows/advanced.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y yosys
+      - run: make formal | tee formal.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bounded-formal-log
+          path: formal.log
+  uvm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y autoconf flex bison help2man perl python3 make g++ libfl-dev z3
+      - name: Build pinned Verilator
+        run: |
+          git clone --depth 1 --branch v5.044 https://github.com/verilator/verilator.git /tmp/verilator
+          cd /tmp/verilator
+          autoconf
+          ./configure --prefix=$HOME/.local
+          make -j2
+          make install
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: git clone --depth 1 --branch 2020.3.1 https://github.com/accellera-official/uvm-core.git /tmp/uvm-core
+      - run: verilator --version && make uvm UVM_HOME=/tmp/uvm-core

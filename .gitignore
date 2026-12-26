@@ -1,3 +1,6 @@
 *.out
 *.vcd
 build/
+obj_dir/
+uvm.log
+formal.log

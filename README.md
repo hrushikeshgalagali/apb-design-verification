@@ -36,6 +36,6 @@ CI runs deterministic tests at wait counts 0, 2 and 4 with three seeds per confi
 All nine configurations passed (2,889 transactions). Yosys generic synthesis produced 522 cells and reported zero structural problems. See [actual test evidence](docs/RESULTS.md) and [CI waveform artifact](https://github.com/hrushikeshgalagali/apb-design-verification/actions/runs/51909245413).
 
 ## Scope
-Single 32-bit, 8-bit-address peripheral; no bus bridge, PPROT, APB5 optional signals, multi-slave routing or physical validation. Immediate testbench assertions are not formal proof. UVM, functional covergroups and target FPGA implementation remain future milestones.
+Single 32-bit, 8-bit-address peripheral; no bus bridge, PPROT, APB5 optional signals, multi-slave routing or physical validation. Immediate testbench assertions are not formal proof. A reusable [UVM environment](docs/UVM.md) and bounded formal harness have been added. Run `make formal` with Yosys; use `make uvm UVM_HOME=/path/to/uvm-core` with a compatible Verilator. The independent advanced workflow will record actual tool results. Functional covergroups and target FPGA implementation remain future milestones.
 
 Protocol reference: [Arm AMBA APB Protocol Specification, IHI 0024E](https://documentation-service.arm.com/static/63fe2c1356ea36189d4e79f3). Original RTL and tests are educational and not supplied by Arm.
