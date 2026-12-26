@@ -14,8 +14,7 @@ formal:
 uvm:
 	@test -n "$(UVM_HOME)" || (echo "Set UVM_HOME to the upstream Accellera UVM root"; exit 2)
 	verilator --binary --timing --assert -Wno-fatal -j 2 --top-module tb_uvm +incdir+$(UVM_HOME)/src +define+UVM_NO_DPI $(UVM_HOME)/src/uvm_pkg.sv rtl/apb_regs.sv uvm/apb_if.sv uvm/apb_pkg.sv uvm/tb_uvm.sv
-	./obj_dir/Vtb_uvm +UVM_TESTNAME=apb_test +verilator+seed+2026 > uvm.log
-	cat uvm.log
+	@status=0; ./obj_dir/Vtb_uvm +UVM_TESTNAME=apb_test +verilator+seed+2026 > uvm.log 2>&1 || status=$$?; cat uvm.log; exit $$status
 	grep -q 'APB UVM PASS count=319' uvm.log
 	grep -Eq 'UVM_ERROR[[:space:]]*:[[:space:]]*0$$' uvm.log
 	grep -Eq 'UVM_FATAL[[:space:]]*:[[:space:]]*0$$' uvm.log

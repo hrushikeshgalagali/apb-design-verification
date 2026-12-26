@@ -38,7 +38,7 @@ package apb_pkg;
       for(int i=0;i<300;i++)begin
         apb_item item=apb_item::type_id::create("random_item");
         start_item(item);
-        if(!item.randomize())`uvm_fatal("RAND","constraint solver failed")
+        if(item.randomize()==0)`uvm_fatal("RAND","constraint solver failed")
         finish_item(item);
       end
       for(int i=0;i<4;i++)send_direct(0,8'(i*4),0,0);

@@ -23,14 +23,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y autoconf flex bison help2man perl python3 make g++ libfl-dev z3
+      - uses: actions/cache/restore@v4
+        id: verilator-cache
+        with:
+          path: ~/verilator-5.044
+          key: verilator-v5.044-ubuntu-x64-v1
       - name: Build pinned Verilator
+        if: steps.verilator-cache.outputs.cache-hit != 'true'
         run: |
           git clone --depth 1 --branch v5.044 https://github.com/verilator/verilator.git /tmp/verilator
           cd /tmp/verilator
           autoconf
-          ./configure --prefix=$HOME/.local
+          ./configure --prefix=$HOME/verilator-5.044
           make -j2
           make install
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/save@v4
+        if: steps.verilator-cache.outputs.cache-hit != 'true'
+        with:
+          path: ~/verilator-5.044
+          key: verilator-v5.044-ubuntu-x64-v1
+      - run: echo "$HOME/verilator-5.044/bin" >> "$GITHUB_PATH"
       - run: git clone --depth 1 --branch 2020.3.1 https://github.com/accellera-official/uvm-core.git /tmp/uvm-core
       - run: verilator --version && make uvm UVM_HOME=/tmp/uvm-core
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apb-uvm-runtime-log
+          path: uvm.log
+          if-no-files-found: warn
